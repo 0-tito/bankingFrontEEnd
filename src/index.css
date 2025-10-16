@@ -1,0 +1,27 @@
+
+body{
+  margin: auto;
+  box-sizing: border-box;
+  background-color:rgb(11, 11, 16);
+}
+ 
+html, body, :root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+    margin: auto;
+  background-color:rgba(210, 218, 225, 1);
+}
+
+/* body {
+  margin: auto;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #4159d0, #c84fc0, #ffcd70);
+}
+
+/* html, body, :root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #4159d0, #c84fc0, #ffcd70);
+} 

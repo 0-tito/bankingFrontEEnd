@@ -17,14 +17,13 @@ export default function Footer() {
           0px -2px 8px rgba(0, 0, 0, 0.05),
           0px -8px 16px rgba(0, 0, 0, 0.08)
         `,
-        backgroundImage: `linear-gradient(to top right, #d8e2e194, ${theme.palette.secondary.main})`,
         transition: "all 0.3s ease-in-out",
         py: 3,
       }}
     >
       <Grid container spacing={2} justifyContent="center" alignItems="center">
         {/* Left Icon */}
-        <Grid item xs={3} display="flex" justifyContent="center">
+        <Grid item xs={3}  display="flex" justifyContent="center">
           <BorderColorIcon sx={{ fontSize: { xs: 20, sm: 26, md: 32 }, color: "primary.main" }} />
         </Grid>
 

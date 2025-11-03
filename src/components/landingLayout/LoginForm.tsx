@@ -15,6 +15,8 @@ import theme from "../../../store/themContext";
 import AuthOutlinedInput from "./AuthOutlinedInput";
 import OutlinedInputErrorMessage from "./OutlinedInputErrorMessage";
 import { loginSchema } from "../../util/loginSchema";
+import { useContext } from "react";
+import { LandingContext } from "../../../store/UI-contexts/landingContext";
 
 
 type loginFormData = z.infer<typeof loginSchema>;
@@ -37,18 +39,14 @@ const outlinedInputStyles = {
 };
 
 export default function LoginForm({ setOpenSignUp }) {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<loginFormData>({
-    resolver: zodResolver(loginSchema),
-  });
 
-  const onSubmit = async (data: loginFormData) => {
-    console.log("Form submitted:", data);
-  };
 
+  // const onSubmit = async (data: loginFormData) => {
+  //   console.log("Form submitted:", data);
+  // };
+
+   const { onLoginSubmit, loginForm} = useContext(LandingContext)
+   const { register, handleSubmit, formState :  {errors, isSubmitting } } = loginForm
   function handleNewUser() {
     setOpenSignUp(true)
   }
@@ -56,7 +54,7 @@ export default function LoginForm({ setOpenSignUp }) {
   return (
     <Box
       component="form"
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onLoginSubmit)}
       sx={{ display: "flex", flexDirection: "column", gap: 2 }}
     >
       <Typography>Username</Typography>
@@ -74,7 +72,7 @@ export default function LoginForm({ setOpenSignUp }) {
       </OutlinedInputErrorMessage>
 
       {/* Submit Button */}
-      <MainButton type="submit" disabled={isSubmitting} variant="contained">
+      <MainButton isActive={true} type="submit" disabled={isSubmitting} variant="contained">
         {isSubmitting ? (
           <CircularProgress size={20} sx={{ color: "white" }} />
         ) : (

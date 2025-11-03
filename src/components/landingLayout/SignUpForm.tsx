@@ -9,30 +9,23 @@ import MainButton from "../MainButton";
 import theme from "../../../store/themContext";
 import OutlinedInputErrorMessage from "./OutlinedInputErrorMessage";
 import AuthOutlinedInput from "./AuthOutlinedInput";
+import { LandingContext } from "../../../store/UI-contexts/landingContext";
+import { useContext } from "react";
 
 
-export default function  SignUpForm({setOpenSignUp}) {
-   type CreateAccountFormData = z.infer<typeof createAccountSchema>;
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<CreateAccountFormData>({
-    resolver: zodResolver(createAccountSchema),
-  });
+export default function  SignUpForm() {
 
-  const onSubmit = async (data: CreateAccountFormData) => {
-    console.log("Form submitted:", data);
-    
-  };
+  const { signupForm, onSignUpSubmit, setOpenLogin,setOpenSignUp } = useContext(LandingContext);
 
-   function handleLogin() {
-    setOpenSignUp(false)
-  }
-  
+  if (!signupForm || !signupForm.formState) {
+  return <div>Loading form...</div>;
+}
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = signupForm; 
+
+     
   return <Box
       component="form"
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSignUpSubmit)}
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -79,14 +72,17 @@ export default function  SignUpForm({setOpenSignUp}) {
 </OutlinedInputErrorMessage>
 
       {/* Submit Button */}
-      <MainButton  type="submit"  disabled={isSubmitting}  variant="contained" >
+      <MainButton isActive={true} type="submit"  disabled={isSubmitting}  variant="contained" >
         {isSubmitting ? (
           <CircularProgress size={20} sx={{ color: "white" }} />
         ) : (
           "Create Account"
         )}
       </MainButton>
-      <Button onClick={handleLogin} sx={{ color: theme.palette.customButton.main }}>
+      <Button onClick={() => {
+        setOpenLogin(true)
+        setOpenSignUp(false)
+      }} sx={{ color: theme.palette.customButton.main }}>
          login </Button>
     </Box>
 }

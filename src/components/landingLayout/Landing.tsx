@@ -11,13 +11,16 @@ import { Outlet } from "react-router-dom";
 
 export default function Landing() {
     return   <>
-     <Appbar />
       <Box justifyContent={"space-between"} sx={{
             width:{xs:"95%", md:"74%"},
             minHeight:"100vh",
             margin: "auto",
             display: "flex",
+             padding: 3,
             flexDirection: "column",
+            background: theme.customStyles.card.background,
+             borderRadius: theme.customStyles.card.borderRadius,
+             boxShadow: theme.customStyles.card.boxShadow,
              pt: { xs: 8, md: 10 }, // offsets AppBar height
         }}>
             <HeaderText />

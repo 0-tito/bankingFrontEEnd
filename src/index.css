@@ -10,7 +10,7 @@ html, body, :root {
   margin: 0;
   padding: 0;
     margin: auto;
-  background-color:rgba(210, 218, 225, 1);
+  background-color:rgb(250, 251, 252);
 }
 
 /* body {
@@ -19,7 +19,7 @@ html, body, :root {
   background: linear-gradient(180deg, #4159d0, #c84fc0, #ffcd70);
 }
 
-/* html, body, :root {
+html, body, :root {
   height: 100%;
   margin: 0;
   padding: 0;

@@ -1,10 +1,12 @@
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Button from '@mui/material/Button';
-import { useState } from 'react';
+import { useState,useContext  } from 'react';
 import LoginForm from './LoginForm';
 import  SignUpForm from './SignUpForm';
 import theme from '../../../store/themContext';
+import { LandingContext } from '../../../store/UI-contexts/landingContext';
+
 
 const style = {
   position: 'absolute' as const,
@@ -18,18 +20,19 @@ const style = {
   p: 4,
 };
 
-export default function AuthModal({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
-   const [openSignUp, setOpenSignUp] = useState(false);
-  const handleClose = () => setOpen(false);
+export default function AuthModal() {
+  //  const [openSignUp, setOpenSignUp] = useState(false);
+
+   const { openModal, openSignUp ,setOpenSignUp, handleCloseModal} = useContext(LandingContext)
+
   return (
     <Modal
-      open={open}
-      onClose={handleClose}
+      open={openModal} onClose={handleCloseModal}
       aria-labelledby="parent-modal-title"
       aria-describedby="parent-modal-description"
     >
       <Box sx={style}>
-       {!openSignUp ? <LoginForm setOpenSignUp={setOpenSignUp} /> : <SignUpForm setOpenSignUp={setOpenSignUp} /> }
+       {!openSignUp ? <LoginForm setOpenSignUp={setOpenSignUp} /> : <SignUpForm/> }
       </Box>
     </Modal>
   );

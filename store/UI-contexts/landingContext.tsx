@@ -11,8 +11,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { createAccountSchema } from "../../src/util/createAccountSchema";
-import { loginSchema } from "../../src/util/loginSchema"
-import { Login } from "@mui/icons-material";
+import { loginSchema } from "../../src/util/loginSchema";
 
 // Types for both forms
 type CreateAccountFormData = z.infer<typeof createAccountSchema>;
@@ -35,7 +34,7 @@ interface LandingContextType {
 
   // Signup form management
   signupForm: ReturnType<typeof useForm<CreateAccountFormData>>;
-  onSignUpSubmit: (data: CreateAccountFormData) => Promise<void>;
+  onSignUpSubmit: (data: CreateAccountFormData) => Promise<void>
 }
 
 
@@ -82,9 +81,9 @@ export default function LandingContextProvider({ children }: { children: ReactNo
     console.log("🟢 Login Form submitted:", data);
   };
 
-useEffect(() => {
-    console.log(`openMofal ${ openModal}: openLogin ${openLogin}`)
-}, [openModal,openLogin])
+// useEffect(() => {
+//     console.log(`openMofal ${ openModal}: openLogin ${openLogin}`)
+// }, [openModal,openLogin])
 
   //Modal controls
   const handleCloseModal = () => setOpenModal(false);
@@ -93,7 +92,6 @@ useEffect(() => {
    setOpenModal(true)
    setOpenLogin(true)
   }  
-
 
 
   const ctxValue: LandingContextType = {

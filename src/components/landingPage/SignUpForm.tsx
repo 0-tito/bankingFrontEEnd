@@ -1,14 +1,10 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import z from "zod";
-import { Box,Typography,OutlinedInput, InputAdornment,
+import { Box,Typography,
   CircularProgress,Button } from "@mui/material";
-import { createAccountSchema } from "../../util/createAccountSchema";
 import { LockOutlined, PersonOutline , EmailOutlined, PhoneIphoneOutlined, LockResetOutlined} from "@mui/icons-material";
 import MainButton from "../MainButton";
 import theme from "../../../store/themContext";
 import OutlinedInputErrorMessage from "./OutlinedInputErrorMessage";
-import AuthOutlinedInput from "./AuthOutlinedInput";
+import AuthOutlinedInput from "../AuthOutlinedInput";
 import { LandingContext } from "../../../store/UI-contexts/landingContext";
 import { useContext } from "react";
 

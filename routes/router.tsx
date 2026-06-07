@@ -1,37 +1,63 @@
 import { createBrowserRouter } from "react-router-dom";
-import Landing from "../src/components/landingLayout/Landing.tsx";
-import Appbar from "../src/components/landingLayout/AppBar.tsx";
+import Landing from "../src/components/landingPage/Landing.tsx";
 import VerificationLayout from "../src/components/verificationLayout/VerificationLayout.tsx";
-import Nav from "../src/components/Nav/Nav.tsx";
-import VerificationContextProvider from "../store/UI-contexts/verificationContext.tsx";
-import LandingContextProvider from "../store/UI-contexts/landingContext.tsx";
-
+import LandingLayout from "../src/components/layouts/LandingLayout.tsx";
+import HomeLayout from "../src/components/layouts/HomeLayout.tsx";
+import Home from "../src/components/Home/Home.tsx";
+import ApplicationPortal from "../src/components/applicationPorter/ApplicationPortal.tsx";
+import ApplicationPortalContextPorvider from "../store/UI-contexts/ApplicationPortalContext.jsx";
+import AccountGuide from "../src/components/accountGuide/AccountGuide.tsx";
+import CheckingAccountForm from "../src/components/CreateAccount/CheckingAccountForm.tsx";
+import CreateBankAccountContextPorvider from "../store/UI-contexts/CreateBankAccountContext.tsx";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <> 
-    <LandingContextProvider> 
-    <Appbar  isActive={true} />
-    <Landing />
-    </LandingContextProvider>
-    </> ,
-    children: [   ],
-  },
-  {
-    path: "verification",
-    element: <> 
-     <Appbar />
-     <VerificationContextProvider>
-          <VerificationLayout />
-       </VerificationContextProvider>
+    element: <>
+      <LandingLayout />
     </>,
+    children: [
+      {
+        index: true,
+        element: <Landing />,
+      },
+      {
+        path: "verification",
+        element: (
+          <VerificationLayout />
+        ),
+      },
+    ],
   },
+
+
   {
-    path: "nav",
-    element:<>
-     <Nav />
-    </>
+    path: "home",
+    element: <HomeLayout />,
+    children: [
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        path: "applicationPortal",
+        element: <ApplicationPortalContextPorvider>
+          <ApplicationPortal />
+        </ApplicationPortalContextPorvider>
+      },
+      {
+        path: "accountGuide",
+        element: <AccountGuide />,
+        children: [
+          {
+            path: "checkingAccountForm",
+            element: <CreateBankAccountContextPorvider>
+              <CheckingAccountForm />
+            </CreateBankAccountContextPorvider>
+          }
+        ]
+      },
+    ]
   }
+
 ]);
 export default router;
-

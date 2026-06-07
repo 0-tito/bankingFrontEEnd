@@ -1,7 +1,13 @@
-import { Box } from "@mui/material"
+import { Box, Typography} from "@mui/material";
 import introImage from "../../assets/introFamilyPhoto.jpg"
-export default function FamilyImage(){
-          return  <Box 
+import { ArrowForward } from "@mui/icons-material";
+import theme from "../../../store/themContext";
+
+
+export default function Main() {
+    return <Box display={"flex"} flexDirection={"column"} justifyContent={"space-around"}>
+        <Typography variant={"h4"}  fontWeight={"700"} fontSize={{ xs: "1.7rem", sm: "2.3rem", md: "2.8rem" }}>Financial Health</Typography>
+        <Box 
             width={{ xs: "90%", md: "80%" }} // responsive width
             height={{ xs: "180px", md: "200px" }} // responsive height
 
@@ -41,4 +47,23 @@ export default function FamilyImage(){
                     mx: "auto", // centers horizontally
                 }}
             /> </Box>
+        <Typography fontSize={{ xs: "1.1rem", sm: "1.3rem", md: "1.6rem" }}
+            sx={{
+                "@media (max-width: 500px)": {
+                    fontSize: "1rem"
+                },
+            }}
+        > There"s a fancy phrase we like to use to set goals for our customers.
+            Whether we are talking about saving money,protecting assets, or investing in your future,
+            we"ve got you covered.
+        </Typography>
+   
+<Box display="flex" alignItems="center" gap={1}>
+  <Typography variant="body1">About Us</Typography>
+  <ArrowForward  sx={{
+    color: theme.palette.customButton.main
+  }}/>
+</Box>
+    </Box>
 }
+

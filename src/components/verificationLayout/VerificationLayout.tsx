@@ -1,6 +1,5 @@
-import { Grid, Typography } from "@mui/material";
-import { useEffect, useState, useContext } from "react";
-import { z } from "zod";
+import { Grid } from "@mui/material";
+import { useContext } from "react";
 import theme from "../../../store/themContext";
 
 import VerificationHeader from "./VerificationHeader";
@@ -12,13 +11,19 @@ import DeviceExplanation from "./SaveTimeNotice";
 import RegisterButton from "./RegisterButton";
 import GoBack from "./GoBack";
 import AccessCodeModal from "./AccessCodeModal";
-import { verificationSchema } from "../../util/verificationSchema";
 import { VerificationContext } from "../../../store/UI-contexts/verificationContext";
 
 function VerificationLayout() {
 
-  const { verificationState,handleRegisterClick } = useContext(VerificationContext)
-  const {  verificationCode ,error, loading, openModal} = verificationState
+const {
+  verificationState,
+  handleRegisterClick,
+  setVerificationCode,
+  setModal
+} = useContext(VerificationContext);
+
+const { error, loading, openModal, verificationCode } = verificationState;
+
     return (
 
         <Grid
@@ -28,7 +33,7 @@ function VerificationLayout() {
                 padding: 3,
                 pt: { xs: 10, md: 12 },
                 margin: "auto",
-                width: { xs: "95%", md: "74%" },
+                width: { xs: "95%", md: "85%" },
                 background: theme.customStyles.card.background,
                 borderRadius: theme.customStyles.card.borderRadius,
                 boxShadow: theme.customStyles.card.boxShadow,
@@ -56,7 +61,7 @@ function VerificationLayout() {
             </Grid>
 
             {/* ✅ Modal appears when validation fails */}
-            <AccessCodeModal open={openModal} onClose={() => setOpenModal(false)} />
+            <AccessCodeModal open={openModal} onClose={() => setModal(false)} />
 
             <Grid item xs={12}>
                 <DidntGetCode />

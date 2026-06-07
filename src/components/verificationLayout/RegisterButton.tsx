@@ -1,8 +1,13 @@
 import { Button, Typography } from "@mui/material";
 import theme from "../../../store/themContext";
-import SendIcon from '@mui/icons-material/Send';
 
-export default function RegisterButton({ onClick,loading }) {
+
+interface type {
+  onClick: () => void;
+  loading: boolean;
+}
+
+export default function RegisterButton({ onClick,loading } : type) {
   return (
     <Button
       fullWidth

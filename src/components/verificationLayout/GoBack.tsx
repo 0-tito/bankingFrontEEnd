@@ -1,7 +1,11 @@
 import { Box,Button } from "@mui/material"
 
+interface type {
+    onClick : () => void;
+    loading: boolean;
+}
 
-export default function GoBack({onClick, loading}) {
+export default function GoBack({onClick, loading} : type) {
     return      <>
     {!loading && <Box display="flex" justifyContent="center" alignItems="center" sx={{ cursor: "pointer" }}>
                     <Button

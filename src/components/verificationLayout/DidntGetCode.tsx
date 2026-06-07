@@ -1,5 +1,5 @@
 import { Typography, Box } from "@mui/material"
-import theme from "../../../store/themContext"
+// import theme from "../../../store/themContext"
 
 export default function DidntGetCode() {
     return                <Typography

@@ -1,5 +1,5 @@
-import Appbar from "./AppBar.tsx";
-import Main from "./Main.tsx";
+// import Appbar from "./AppBar.tsx";
+// import Main from "./Main.tsx";
 import Footer from "./Footer.tsx";
 import { Box } from "@mui/material";
 import theme from "../../../store/themContext.tsx";
@@ -12,7 +12,7 @@ import { Outlet } from "react-router-dom";
 export default function Landing() {
     return   <>
       <Box justifyContent={"space-between"} sx={{
-            width:{xs:"95%", md:"74%"},
+            width:{xs:"95%", md:"85%"},
             minHeight:"100vh",
             margin: "auto",
             display: "flex",
@@ -28,7 +28,6 @@ export default function Landing() {
             <HeroText />
             <Footer />
         </Box>
-        <Outlet />
     </> 
 
 }

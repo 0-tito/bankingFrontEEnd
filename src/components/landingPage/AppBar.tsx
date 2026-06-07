@@ -7,9 +7,13 @@ import MenuIcon from '@mui/icons-material/Menu';
 import theme from '../../../store/themContext';
 import MainButton from '../MainButton';
 import AuthModal from './AuthModal';
-import { useState, useContext, useEffect } from 'react';
-import LandingContextProvider from '../../../store/UI-contexts/landingContext';
+import { useContext } from 'react';
 import { LandingContext } from '../../../store/UI-contexts/landingContext';
+
+
+interface AppBarProps {
+  isActive?: boolean;
+}
 
 export function LoggedOutMessage() {
   return (
@@ -20,18 +24,12 @@ export function LoggedOutMessage() {
   );
 }
 
-
-export default function Appbar({isActive = false}){
+export default function Appbar({isActive = false} : AppBarProps) {
    const  { handleOpenModal, openModal } = useContext(LandingContext)
-
-//    useEffect(() => {
-//   console.log("openModal:", openModal);
-// }, [openModal]);
 
     return  <Box sx={{   width:{xs:"100%",md:"100%"}} }  >
       <AppBar  position='fixed'  sx={{
-    background: "white",
-
+       background: "white",
   }}>
         <Toolbar>
           <IconButton
@@ -49,7 +47,7 @@ export default function Appbar({isActive = false}){
          <Box display={"flex"} gap={2} alignItems={"center"}>  {
            !openModal  ? <MainButton onClick={() => {
             handleOpenModal()
-            }} isActive={isActive} >Login   </MainButton >  : 
+            }} isActive={isActive} >Login   </MainButton> : 
           <AuthModal /> 
           }
           <MenuIcon sx={{ color: theme.palette.customButton.main }} />

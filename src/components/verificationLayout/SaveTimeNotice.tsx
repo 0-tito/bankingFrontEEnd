@@ -1,5 +1,5 @@
-import { Box,Typography } from "@mui/material"
-import theme from "../../../store/themContext"
+import { Box,Typography } from "@mui/material";
+import theme from "../../../store/themContext";
 import ErrorIcon from '@mui/icons-material/Error';
 
 export default function SaveTimeNotice() {

@@ -1,162 +1,116 @@
-import React from 'react';
-import { 
-  Box, 
-  Grid, 
-  Typography, 
-  IconButton,
-  useTheme,
-  useMediaQuery 
+import {
+  Box,
+  Grid,
+  Typography,
 } from "@mui/material";
-import { Add } from "@mui/icons-material";
+import { useContext } from "react";
+import MenuItem from "./MenuItem";
+import { MenuContext } from "../../../store/UI-contexts/menuContext";
+import { AppBarContext } from "../../../store/UI-contexts/AppBarContext";
+import theme from "../../../store/themContext";
+
+
+import BackDrop from "../BackDrop";
+
 
 export default function Nav() {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
-  const handleAddClick = (rowNumber: number) => {
-    console.log(`Add button clicked for row ${rowNumber}`);
-    // Add your click handler logic here
-  };
+  const { handleAddClick, menuItems } = useContext(MenuContext);
+  const { openMenu, setOpenMenu, auth } = useContext(AppBarContext);
 
   return (
-    <Box 
-      width={{ xs: "95%", sm: "90%", md: "85%" }} 
-      bgcolor={"grey.200"} 
-      height={"100vh"}
-      sx={{ p: { xs: 1, sm: 2, md: 3 } }}
-    >   
-      <Typography 
-        variant="h4" 
-        sx={{ 
-          mb: 3, 
-          textAlign: "center",
-          fontSize: { xs: '1.5rem', sm: '2rem', md: '2.5rem' }
-        }}
-      >
-        welcome to the NavBar section
-      </Typography>
+    <>
+    <BackDrop open={openMenu} closeBackDrop={() => setOpenMenu(false)}>
+  {/* Sliding Nav */}
+  <Box
+    onClick={(e) => e.stopPropagation()}
+    sx={{
+      position:"relative",
+      top: "4rem",
+      left: 0,
+      gap: "14px",
+      width: { xs: "45%", sm: "40%", md: "20%" },
+      bgcolor: "grey.100",
+      p: { xs: 2, sm: 3 },
+      borderTopRightRadius: theme.customStyles.card.borderRadius,
+      borderBottomRightRadius: theme.customStyles.card.borderRadius,
+      boxShadow: "0px 0px 25px rgba(0,0,0,0.35)",
+      overflowY: "auto",
+      /* --- ANIMATION --- */
+      transform: openMenu ? "translateX(0)" : "translateX(-140%)",
+      transition: openMenu
+        ? "transform 0.45s cubic-bezier(0.25, 1.25, 0.5, 1.0)"
+        : "transform 0.35s ease-in",
 
-      <Grid  spacing={2}>
-        {/* Row 1 */}
-        <Grid item xs={12}>
-          <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
-            sx={{
-              border: "2px solid white",
-              borderRadius: 2,
-              p: { xs: 1, sm: 2 },
-              transition: "all 0.3s ease-in-out",
-              '&:hover': {
-                backgroundColor: "grey.300",
-                transform: "translateY(-2px)",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
-              },
-              cursor: "pointer"
-            }}
-          >
-            {/* Left Typography - 80% */}
-            <Typography 
-              variant="h6"
-              sx={{ 
-                width: "80%",
-                fontSize: { xs: '0.9rem', sm: '1.1rem', md: '1.25rem' },
-                fontWeight: 600,
-                color: "text.primary"
-              }}
-            >
-              Main Navigation Item
-            </Typography>
-            
-            {/* Right + Icon - 20% */}
-            <Box 
-              sx={{ 
-                width: "20%", 
-                display: "flex", 
-                justifyContent: "flex-end" 
-              }}
-            >
-              <IconButton 
-                onClick={() => handleAddClick(1)}
-                sx={{
-                  color: "primary.main",
-                  '&:hover': {
-                    backgroundColor: "primary.light",
-                    color: "white",
-                    transform: "scale(1.1)"
-                  },
-                  transition: "all 0.2s ease-in-out",
-                  fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' }
-                }}
-              >
-                <Add />
-              </IconButton>
-            </Box>
-          </Box>
-        </Grid>
-
-        {/* Rows 2-8 */}
-        {[2, 3, 4, 5, 6, 7, 8].map((rowNumber) => (
-          <Grid item xs={12} key={rowNumber}>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{
-                border: "2px solid white",
-                borderRadius: 2,
-                p: { xs: 1, sm: 2 },
-                transition: "all 0.3s ease-in-out",
-                '&:hover': {
-                  backgroundColor: "grey.300",
-                  transform: "translateY(-2px)",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
-                },
-                cursor: "pointer"
-              }}
-            >
-              {/* Empty Typography - 80% */}
-              <Typography 
-                variant="body1"
-                sx={{ 
-                  width: "80%",
-                  fontSize: { xs: '0.8rem', sm: '1rem', md: '1.1rem' },
-                  color: "text.secondary",
-                  fontStyle: "italic"
-                }}
-              >
-                {/* Empty text or you can add content here */}
-              </Typography>
-              
-              {/* Right + Icon - 20% */}
-              <Box 
-                sx={{ 
-                  width: "20%", 
-                  display: "flex", 
-                  justifyContent: "flex-end" 
-                }}
-              >
-                <IconButton 
-                  onClick={() => handleAddClick(rowNumber)}
-                  sx={{
-                    color: "primary.main",
-                    '&:hover': {
-                      backgroundColor: "primary.light",
-                      color: "white",
-                      transform: "scale(1.1)"
-                    },
-                    transition: "all 0.2s ease-in-out",
-                    fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' }
-                  }}
-                >
-                  <Add />
-                </IconButton>
-              </Box>
-            </Box>
-          </Grid>
-        ))}
+      opacity: openMenu ? 1 : 0.7,
+    }}
+  >
+    {/* AUTH MESSAGE */}
+    {!auth && (
+      <Grid item xs={12}>
+        <Typography
+          sx={{
+            fontSize: "1.1rem",
+            fontWeight: 700,
+            bgcolor: "error.light",
+            color: "error.contrastText",
+            p: 1.2,
+            borderRadius: 2,
+            textAlign: "center",
+            mb: 1,
+            boxShadow: "0 2px 5px rgba(0,0,0,0.15)",
+            animation: openMenu
+              ? "fadeIn 0.5s ease-out forwards"
+              : "none",
+            "@keyframes fadeIn": {
+              from: { opacity: 0, transform: "translateY(-10px)" },
+              to: { opacity: 1, transform: "translateY(0)" },
+            },
+          }}
+        >
+          Unable to Login — Please Sign In
+        </Typography>
       </Grid>
-    </Box>
+    )}
+
+    {/* MENU ITEMS */}
+    {menuItems.map((item) => (
+      <MenuItem
+        key={item.id}
+        rowNumber={item.id}
+        menuItemText={item.text}
+        handleAddClick={handleAddClick}
+        iconIsActive={item.iconIsActive}
+        Icon={item.icon}
+        disabled={item.requiresAuth && !auth}
+      />
+    ))}
+
+    {/* FOOTER TEXT */}
+    <Grid item xs={12} sx={{ mt: 3 }}>
+      {!auth && (
+        <Typography
+          sx={{
+            fontSize: "0.85rem",
+            fontWeight: 500,
+            color: "grey.700",
+            textAlign: "center",
+            opacity: 0.9,
+            animation: openMenu
+              ? "fadeInUp 0.6s ease-out forwards"
+              : "none",
+            "@keyframes fadeInUp": {
+              from: { opacity: 0, transform: "translateY(10px)" },
+              to: { opacity: 1, transform: "translateY(0)" },
+            },
+          }}
+        >
+          Last visit • Oct 7, 2025 • 9:23 PM
+        </Typography>
+      )}
+    </Grid>
+  </Box>
+</BackDrop>
+
+    </>
   );
 }

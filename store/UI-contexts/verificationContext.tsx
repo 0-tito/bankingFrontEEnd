@@ -1,20 +1,39 @@
 import {
   createContext,
   useState,
-  useEffect,
-  useRef,
-  useContext,
-  useCallback,
 } from "react";
 import { verificationSchema } from "../../src/util/verificationSchema";
 import { z } from "zod";
 
-export const VerificationContext = createContext({
- verificationState: {},
-  handleRegisterClick: () => {},
-  setVerificationCode: () => {},
-  setOpenModal: () => {}
+// shape of state 
+interface VerificationState {
+  error: string | null;
+  verificationCode: string;
+  openModal: boolean;
+  loading: boolean;
+}
+
+
+interface VerificationContextType {
+  verificationState: VerificationState;
+  handleRegisterClick: () => void;
+  setVerificationCode: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  setModal: (open: boolean) => void;
+}
+
+
+export const VerificationContext = createContext<VerificationContextType>({
+  verificationState: {
+    error: null,
+    verificationCode: "",
+    openModal: false,
+    loading: false,
+  },
+  handleRegisterClick: () => { },
+  setVerificationCode: () => { },
+  setModal: () => { },
 });
+
 
 export default function VerificationContextProvider({ children }) {
   const [verificationState, setVerificationState] = useState({
@@ -33,7 +52,7 @@ export default function VerificationContextProvider({ children }) {
 
       verificationSchema.parse(verificationState.verificationCode);
 
-      setVerificationState((prev) => ({
+      setVerificationState<VerificationState>((prev) => ({
         ...prev,
         error: null,
         loading: true,
@@ -60,23 +79,24 @@ export default function VerificationContextProvider({ children }) {
   };
 
 
- function setVerificationCode(e) {
+  function setVerificationCode(e) {
     setVerificationState((prev) => {
-        return {
-            ...prev,
-            verificationCode: e.target.value
-        }
-    })
- }
-
- function setModal(){
-  setVerificationState((prev) => {
-    return {
+      return {
         ...prev,
-        openModal:true
-    }
-  })
- }
+        verificationCode: e.target.value
+      }
+    })
+  }
+
+  function setModal(value: boolean) {
+    setVerificationState((prev) => {
+      return {
+        ...prev,
+        openModal: value
+      }
+    })
+  }
+
   const ctxValue = {
     verificationState,
     handleRegisterClick,

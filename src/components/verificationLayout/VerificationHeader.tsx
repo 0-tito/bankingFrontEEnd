@@ -1,5 +1,4 @@
 import { Typography } from "@mui/material"
-import theme from "../../../store/themContext"
 
 export default function VerificationHeader() {
     return <Typography

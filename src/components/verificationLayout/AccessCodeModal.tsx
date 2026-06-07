@@ -15,12 +15,12 @@ import {
   Info
 } from '@mui/icons-material';
 
-interface AccessCodeModalProps {
+interface type {
   open: boolean;
   onClose: () => void;
 }
 
-const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ open, onClose }) => {
+const AccessCodeModal = ({ open, onClose }: type ) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 

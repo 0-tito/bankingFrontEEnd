@@ -1,6 +1,6 @@
-import { Typography } from "@mui/material"
-import theme from "../../../store/themContext"
-export default function DeviceExplanation() {
+import { Typography } from "@mui/material";
+import theme from "../../../store/themContext";
+export default function DeviceExplanation(){
     return                 <Typography
                     textAlign="center"
                     variant="body1"

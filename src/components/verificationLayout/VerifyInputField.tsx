@@ -1,7 +1,15 @@
 import { OutlinedInput, InputAdornment } from "@mui/material";
 import theme from "../../../store/themContext";
 
-export default function VerifyInputField({ AdornmentPosition, placeHolder, Icon, ...props }) {
+
+interface type {
+ AdornmentPosition: "start" | "end" ;
+  placeholder : string;
+  Icon: React.ElementType;
+  [key : string] : any;
+}
+
+export default function VerifyInputField({ AdornmentPosition , placeholder, Icon, ...props }: type) {
   return (
     <OutlinedInput
       sx={{
@@ -17,7 +25,7 @@ export default function VerifyInputField({ AdornmentPosition, placeHolder, Icon,
           },
         },
       }}
-      placeholder={placeHolder}
+      placeholder={placeholder}
       {...props}
       endAdornment={
         <InputAdornment position={AdornmentPosition}>
